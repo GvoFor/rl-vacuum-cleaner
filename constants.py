@@ -1,0 +1,66 @@
+import numpy as np
+
+# ↓ Pygame
+WIDTH, HEIGHT = 600, 600
+UPS = 60
+FPS = 20
+
+UPS_DELTA_TIME = 1.0 / UPS
+FPS_DELTA_TIME = 1.0 / FPS
+# ↑ Pygame
+
+# ↓ Environment
+TERMINATE_ON_DIRT_CLEAN = False
+
+DIRT_R = 10.0
+
+AGENT_R = 30.0
+AGENT_MAX_SPEED = 60.0
+AGENT_MAX_TURN_ANGLE = np.pi / 3.0
+
+OBSTACLE_X = WIDTH / 2
+OBSTACLE_Y = HEIGHT / 2
+OBSTACLE_R = 100.0
+
+MOVING_OBSTACLE_R = AGENT_R
+MOVING_OBSTACLE_ORBIT_R = OBSTACLE_R + 3 * MOVING_OBSTACLE_R
+MOVING_OBSTACLE_ANGULAR_SPEED = np.pi / 12
+# ↑ Environment
+
+# ↓ Actor-Critic parameters
+MU_FC1, MU_FC2 = 512, 256
+Q_FC1_S, Q_FC1_A, Q_FC2 = 256, 256, 256
+NOISE_SIGMA = 0.05
+NOISE_DECAY_RATE = 0.995
+# ↑ Actor-Critic parameters
+
+# ↓ Train parameters
+ENV_MAX_STEPS = 500
+ENV_SCENARIO = 'hard' # easy | medium | hard
+
+TRAIN_EVERY__STEP = 5
+TRAIN_MAX_EPISODES = 2000
+SAVE_MODELS_EVERY__EPISODE = 100
+
+PRETRAINED_MODEL_PATH = None # str | None
+PRETRAINED_MODEL_ID = 400
+
+FRAMES_TO_SKIP = 3
+
+LR_MU = 0.0001
+LR_Q = 0.001
+GAMMA = 0.99
+BUFFER_LIMIT = 50000
+BATCH_SIZE = 500
+TAU = 0.005
+# ↑ Train parameters
+
+# ↓ Test
+TEST_SCENARIO = 'hard'
+TEST_ENV_MAX_STEPS = 1000
+# TEST_MODEL_PATH = 'runs/experiment_20251213-210455/models'
+# TEST_MODEL_PATH = 'runs/experiment_20251214-133056/models'
+# TEST_MODEL_PATH = 'runs/experiment_20251214-150753/models'
+TEST_MODEL_PATH = 'runs/experiment_20251214-164837/models'
+TEST_MODEL_ID = 1500
+# ↑ Test
